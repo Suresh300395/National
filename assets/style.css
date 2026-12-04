@@ -147,7 +147,7 @@ body {
     align-items: center;
     white-space: nowrap;
     width: max-content;
-    animation: announcementScroll 10s linear infinite;
+    animation: announcementScroll 6s linear infinite;
 }
 
 .announcement-track span {
@@ -156,6 +156,16 @@ body {
     font-weight: 600;
     padding: 0 25px;
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.announcement-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: #D4A747;
 }
 
 .announcement-separator {
@@ -164,11 +174,11 @@ body {
 
 @keyframes announcementScroll {
     from {
-        transform: translateX(0);
+        transform: translateX(100vw);
     }
 
     to {
-        transform: translateX(-50%);
+        transform: translateX(-100%);
     }
 }
 
@@ -181,6 +191,10 @@ body {
 @media (max-width: 576px) {
     .announcement-bar {
         height: 38px;
+    }
+
+    .announcement-track {
+        animation-duration: 3.5s;
     }
 
     .announcement-track span {
@@ -201,23 +215,28 @@ body {
 
 .mySwiper {
     width: 100%;
-    height: calc(100vh - 110px);
+    aspect-ratio: 6604 / 2036;
+    overflow: hidden;
+}
+
+.mySwiper .swiper-wrapper,
+.mySwiper .swiper-slide {
+    width: 100%;
+    height: 100%;
 }
 
 .mySwiper .swiper-slide {
+    display: block;
     text-align: center;
     background: #fff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 .mySwiper .swiper-slide img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-}  
+    object-fit: fill;
+}
 
 
 /* Decorative Section */
@@ -1146,10 +1165,6 @@ body {
     .life-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
-    .mySwiper {
-        height: calc(100vh - 160px);
-    }
 }
 
 /* Main Footer */
@@ -1608,12 +1623,9 @@ body {
    FINAL RESPONSIVE BANNER FIX
 ================================= */
 
-/* Desktop */
 .mySwiper {
     width: 100%;
-    height: calc(100vh - 152px);
-    min-height: 400px;
-    max-height: 750px;
+    aspect-ratio: 6604 / 2036;
     overflow: hidden;
 }
 
@@ -1624,62 +1636,12 @@ body {
 }
 
 .mySwiper .swiper-slide {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: block;
 }
 
 .mySwiper .swiper-slide img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    object-position: center;
-}
-
-
-/* Tablet */
-@media screen and (max-width: 991px) {
-
-    .mySwiper {
-        width: 100%;
-        height: 50vw;
-        min-height: 280px;
-        max-height: 480px;
-    }
-
-    .mySwiper .swiper-wrapper,
-    .mySwiper .swiper-slide {
-        height: 100%;
-    }
-
-    .mySwiper .swiper-slide img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
-}
-
-
-/* Mobile */
-@media screen and (max-width: 576px) {
-
-    .mySwiper {
-        width: 100%;
-        height: 58vw;
-        min-height: 190px;
-        max-height: 300px;
-    }
-
-    .mySwiper .swiper-wrapper,
-    .mySwiper .swiper-slide {
-        height: 100%;
-    }
-
-    .mySwiper .swiper-slide img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        object-position: center;
-    }
+    object-fit: fill;
 }
