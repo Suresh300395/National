@@ -127,6 +127,70 @@ body {
     height: 20px;
 }
 
+
+/* ==============================
+   ANNOUNCEMENT BAR
+================================ */
+
+.announcement-bar {
+    width: 100%;
+    height: 42px;
+    background: #0D233B;
+    color: #fff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.announcement-track {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    width: max-content;
+    animation: announcementScroll 10s linear infinite;
+}
+
+.announcement-track span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 25px;
+    flex-shrink: 0;
+}
+
+.announcement-separator {
+    color: #D4A747;
+}
+
+@keyframes announcementScroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Pause scrolling on hover */
+.announcement-bar:hover .announcement-track {
+    animation-play-state: paused;
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+    .announcement-bar {
+        height: 38px;
+    }
+
+    .announcement-track span {
+        font-size: 12px;
+        padding: 0 15px;
+    }
+}
+
+
+
 /* Swiper Styles */
 .hero-wrapper {
     position: relative;
@@ -152,29 +216,9 @@ body {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-}
+    object-fit: contain;
+}  
 
-/* Info Section */
-.info-section-wrapper {
-    width: 100%;
-    background-color: #ffffff;
-    position: relative;
-    overflow: hidden;
-}
-
-.info-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 80px 20px;
-    margin: 0 auto;
-    max-width: 1200px;
-    width: 100%;
-    gap: 60px;
-    position: relative;
-    z-index: 1;
-}
 
 /* Decorative Section */
 .decorative-section-wrapper {
@@ -260,7 +304,7 @@ body {
 .decorative-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 40px 20px 80px 20px;
+    padding: 40px 20px 20px 20px;
     position: relative;
     z-index: 1;
     display: flex;
@@ -271,9 +315,9 @@ body {
 .programs-card {
     background-color: #ffffff;
     width: 100%;
-    max-width: 1000px;
+    max-width: 1200px;
     /* Made slightly wider to fit the text comfortably */
-    padding: 40px 30px;
+    padding: 40px 60px;
     /* Reduced padding for less side margin */
     border-radius: 0;
     box-shadow: none;
@@ -324,7 +368,7 @@ body {
 .program-list-container {
     display: flex;
     justify-content: space-between;
-    gap: 40px;
+    gap: 120px;
 }
 
 .program-list {
@@ -338,7 +382,7 @@ body {
     font-size: 16px;
     color: #000000;
     /* Very dark blue/grey from the image */
-    margin-bottom: 12px;
+    /* margin-bottom: 12px; */
     line-height: 1.6;
     position: relative;
     padding-left: 28px;
@@ -374,39 +418,74 @@ body {
     z-index: 0;
 }
 
+/* Why Study Section */
+
+/* ==============================
+   WHY STUDY SECTION
+================================ */
+
+.info-section-wrapper {
+    width: 100%;
+    background-color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.info-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 80px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.info-image-container {
+    flex: 0 0 40%;
+    max-width: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.info-image {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: 400px;
+    object-fit: cover;
+}
+
 .info-content {
-    flex: 0 0 calc(60% - 30px);
-    max-width: calc(60% - 30px);
+    flex: 1;
+    min-width: 0;
 }
 
 .info-title {
     color: #000000;
-    font-size: clamp(20px, 4vw, 26px);
-    font-weight: 400;
-    margin-bottom: 20px;
-}
-
-.info-text {
-    color: #444444;
-    font-size: clamp(14px, 2vw, 16px);
-    line-height: 1.7;
-    font-weight: 400;
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 22px;
 }
 
 .why-study-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
     color: #000000;
-    font-size: clamp(14px, 2vw, 16px);
+    font-size: 15px;
     line-height: 1.7;
     font-weight: 400;
-    list-style-type: none;
-    padding-left: 0;
-    margin-top: 0;
 }
 
 .why-study-list li {
-    margin-bottom: 8px;
     position: relative;
     padding-left: 28px;
+    margin-bottom: 8px;
 }
 
 .why-study-list li::before {
@@ -416,84 +495,108 @@ body {
     top: 5px;
     width: 20px;
     height: 20px;
+
     background-image: url('BULLET.png');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
 }
 
-/* About Card */
-.about-card-section {
-    width: 100%;
-    background-color: #f8f8f8;
-    padding: 60px 20px 80px 20px;
-    /* Space at top and bottom */
-}
 
-.about-card-container {
-    max-width: 1200px;
-    margin: 0 auto;
-}
+/* ==============================
+   TABLET RESPONSIVE
+================================ */
 
-.about-card {
-    background-color: #ffffff;
-    padding: 40px 50px;
-    position: relative;
-}
+@media (max-width: 991px) {
 
-.about-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 6px;
-    height: 100%;
-    background: linear-gradient(to bottom, #0B233B 0%, #0B233B 60%, #cd7040 60%, #cd7040 85%, #bc9543 85%, #bc9543 100%);
-}
+    .info-container {
+        flex-direction: column;
+        padding: 50px 25px;
+        gap: 30px;
+        align-items: center;
+    }
 
-.about-card h3 {
-    font-size: clamp(18px, 3vw, 22px);
-    color: #000000;
-    margin-top: 0;
-    margin-bottom: 15px;
-    font-weight: 600;
-}
+    .info-image-container {
+        flex: none;
+        width: 100%;
+        max-width: 600px;
+    }
 
-.about-card p {
-    color: #000000;
-    font-size: clamp(14px, 2vw, 16px);
-    line-height: 1.8;
-    margin-top: 0;
-    margin-bottom: 15px;
-}
+    .info-image {
+        width: 100%;
+        max-width: 600px;
+        height: 350px;
+        object-fit: cover;
+    }
 
-.about-card p:last-child {
-    margin-bottom: 0;
+    .info-content {
+        width: 100%;
+        max-width: 600px;
+    }
+
+    .info-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .why-study-list {
+        font-size: 15px;
+    }
 }
 
 
-.info-image-container {
-    flex: 0 0 calc(40% - 30px);
-    max-width: calc(40% - 30px);
-    display: flex;
-    align-items: center;
+/* ==============================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 576px) {
+
+    .info-container {
+        padding: 35px 18px;
+        gap: 25px;
+    }
+
+    .info-image-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .info-image {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+    }
+
+    .info-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .info-title {
+        font-size: 21px;
+        line-height: 1.4;
+        margin-bottom: 18px;
+        text-align: left;
+    }
+
+    .why-study-list {
+        font-size: 13px;
+        line-height: 1.65;
+        text-align: left;
+    }
+
+    .why-study-list li {
+        padding-left: 25px;
+        margin-bottom: 10px;
+    }
+
+    .why-study-list li::before {
+        width: 17px;
+        height: 17px;
+        top: 3px;
+    }
 }
 
-.info-container>.info-image-container:first-child {
-    justify-content: flex-start;
-}
-
-.info-container>.info-image-container:last-child {
-    justify-content: flex-end;
-}
-
-.info-image {
-    max-width: 80%;
-    height: auto;
-    display: block;
-    margin: 0 auto;
-    border-radius: 0;
-}
 
 /* Accreditations Section */
 .accreditations-section {
@@ -798,6 +901,7 @@ body {
     line-height: 1.6;
     color: #000000;
     margin-bottom: 25px;
+     text-align: justify;
     font-style: normal;
     margin-top: 0;
     transition: color 0.4s ease;
@@ -1028,6 +1132,9 @@ body {
         max-width: 500px;
     }
 
+
+
+   
     .placements-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1038,11 +1145,6 @@ body {
 
     .life-grid {
         grid-template-columns: repeat(2, 1fr);
-    }
-
-    .info-content {
-        max-width: 100%;
-        flex: none;
     }
 
     .mySwiper {
@@ -1392,9 +1494,9 @@ body {
 .brochure-btn-fixed {
     position: fixed;
     left: 0;
-    top: 89%;
+    top: 85%;
     transform: translateY(-50%);
-    background-color: #105296;
+    background-color: #0D233B;
     color: #fff;
     padding: 7px 12px;
     display: flex;
@@ -1443,4 +1545,141 @@ body {
     white-space: nowrap;
     position: relative;
     z-index: 1;
+}
+
+/* Floating Fees Button */
+.brochure1-btn-fixed {
+    position: fixed;
+    left: 0;
+    top: 90%;
+    transform: translateY(-50%);
+    background-color: #0D233B;
+    color: #fff;
+    padding: 7px 12px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    z-index: 9999;
+    gap: 10px;
+    overflow: hidden;
+    transition: color 0.4s ease;
+}
+
+.brochure1-btn-fixed::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background-color: #083058;
+    transition: width 0.4s ease;
+    z-index: 0;
+}
+
+.brochure1-btn-fixed:hover::before {
+    width: 100%;
+}
+
+.brochure1-btn-fixed:hover {
+    color: #ffffff;
+}
+
+.brochure1-btn-fixed svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    position: relative;
+    z-index: 1;
+}
+
+.brochure1-btn-fixed span {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+}
+
+/* =================================
+   FINAL RESPONSIVE BANNER FIX
+================================= */
+
+/* Desktop */
+.mySwiper {
+    width: 100%;
+    height: calc(100vh - 152px);
+    min-height: 400px;
+    max-height: 750px;
+    overflow: hidden;
+}
+
+.mySwiper .swiper-wrapper,
+.mySwiper .swiper-slide {
+    width: 100%;
+    height: 100%;
+}
+
+.mySwiper .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mySwiper .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* Tablet */
+@media screen and (max-width: 991px) {
+
+    .mySwiper {
+        width: 100%;
+        height: 50vw;
+        min-height: 280px;
+        max-height: 480px;
+    }
+
+    .mySwiper .swiper-wrapper,
+    .mySwiper .swiper-slide {
+        height: 100%;
+    }
+
+    .mySwiper .swiper-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}
+
+
+/* Mobile */
+@media screen and (max-width: 576px) {
+
+    .mySwiper {
+        width: 100%;
+        height: 58vw;
+        min-height: 190px;
+        max-height: 300px;
+    }
+
+    .mySwiper .swiper-wrapper,
+    .mySwiper .swiper-slide {
+        height: 100%;
+    }
+
+    .mySwiper .swiper-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
 }
