@@ -147,7 +147,7 @@ body {
     align-items: center;
     white-space: nowrap;
     width: max-content;
-    animation: announcementScroll 6s linear infinite;
+    animation: announcementScroll 15s linear infinite;
 }
 
 .announcement-track span {
